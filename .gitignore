@@ -54,3 +54,14 @@ Linux_EXEs/
 *.pck
 *.x86_64
 *.arm64
+
+# Exported game binaries (never commit)
+EXEs/
+
+# SteamPipe depot output
+builds/
+deploy/
+steamapps/
+
+# Godot editor backup files
+*~
