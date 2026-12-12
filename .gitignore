@@ -57,3 +57,11 @@ Linux_EXEs/
 
 # Exported game binaries (never commit)
 EXEs/
+
+# SteamPipe depot output
+builds/
+deploy/
+steamapps/
+
+# Godot editor backup files
+*~
