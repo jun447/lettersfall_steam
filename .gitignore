@@ -54,3 +54,6 @@ Linux_EXEs/
 *.pck
 *.x86_64
 *.arm64
+
+# Exported game binaries (never commit)
+EXEs/
