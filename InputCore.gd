@@ -374,8 +374,6 @@ func _input(event):
 
 	MouseButtonLeftPressed = false
 
-#	if ScreensCore.ScreenFadeStatus != ScreensCore.FadingIdle:  return
-
 	if (InputCore.DelayAllUserInput > -1):  return
 
 	if event is InputEventKey:

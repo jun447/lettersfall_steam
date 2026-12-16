@@ -17,7 +17,7 @@
 #
 # ------------------------------------------------------------------------------
 #                    Cross-Platform / M.I.T. Open-Source
-#      "Grand National GNX" v4 Godot Engine 4.7.2+ 2D Video Game Framework
+#      "Grand National GNX" v4 Godot Engine 4.8+ 2D Video Game Framework
 # ------------------------------------------------------------------------------
 #                                               TM
 #                            "Learn To Have Fun!"
@@ -32,6 +32,7 @@
 #
 #                         Version 1.1.1 - Retail 2 Final
 #
+#                              Valve's Steam Client
 #                            Linux Flatpak On Flathub
 #                 HTML5 Enabled Desktop/Laptop Internet Browsers
 #
@@ -46,16 +47,12 @@ func _ready():
 	if (ScreensCore.OperatingSys == ScreensCore.OSHTMLFive):  VisualsCore.FullScreenMode = 0
 
 	VisualsCore.MonitorScreenSize = DisplayServer.screen_get_size(0)
-	print( "Width="+str(VisualsCore.MonitorScreenSize.x)+"/Height="+str(VisualsCore.MonitorScreenSize.y) )
 	var ratio: float = ( float(VisualsCore.MonitorScreenSize.x) / float(VisualsCore.MonitorScreenSize.y) )
 	var sixteenByNineRatio: float = 1.77777777777778
-	print( "Ratio="+str(ratio) )
 	if is_equal_approx(ratio, sixteenByNineRatio):
 		VisualsCore.KeepAspectRatio = false
-		print("16:9 Ratio - KeepAspectRatio=false")
 	else:
 		VisualsCore.KeepAspectRatio = true
-		print("Not 16:9 Ratio - KeepAspectRatio=true")
 
 	DataCore.LoadOptionsAndHighScores()
 
@@ -64,6 +61,13 @@ func _ready():
 	VisualsCore.SetFullScreenMode()
 
 	randomize()
+
+	if (DataCore.NumberOfRuns > 25):  DataCore.SteamVersion = false
+
+	if (DataCore.SteamVersion == false):
+		ScreensCore.ScreenToDisplay = ScreensCore.MITScreen
+	else:
+		ScreensCore.ScreenToDisplay = ScreensCore.GodotScreen
 
 	pass
 

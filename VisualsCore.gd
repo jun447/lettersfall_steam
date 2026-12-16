@@ -166,8 +166,11 @@ func _ready():
 	Sprites.SpriteImage[3] = load("res://media/images/backgrounds/MIT_License.png")
 	Sprites.SpriteActive[3] = true
 
-	Sprites.SpriteImage[5] = load("res://media/images/backgrounds/BG_Godot_Logo.png")
+	Sprites.SpriteImage[5] = load("res://media/images/backgrounds/BG_Godot_Logo2.png")
 	Sprites.SpriteActive[5] = true
+
+	Sprites.SpriteImage[6] = load("res://media/images/backgrounds/BG_Godot_Logo.png")
+	Sprites.SpriteActive[6] = true
 
 	Sprites.SpriteImage[10] = load("res://media/images/backgrounds/BG_Title.png")
 	Sprites.SpriteActive[10] = true
@@ -554,12 +557,16 @@ func LoadAboutScreenTexts():
 
 	AddAboutScreenText(LogicCore.Version, 1.0)
 
-	AddAboutScreenText("Copyright 2026 By:", 1.0)
+	if (DataCore.SteamVersion == true):
+		AddAboutScreenText("Published By:", 1.0)
+		AddAboutScreenText("''Team Techno Force''", 1.0)
+	else:
+		AddAboutScreenText("Copyright 2026 By:", 1.0)
 
-	if (LogicCore.HideCopyright == false):
-		AddAboutScreenText("''TeamJeZxLee.itch.io''", 1.0)
-	elif (LogicCore.HideCopyright == true):
-		AddAboutScreenText("''SavantSavior.itch.io''", 1.0)
+		if (LogicCore.HideCopyright == false):
+			AddAboutScreenText("''TeamJeZxLee.itch.io''", 1.0)
+		elif (LogicCore.HideCopyright == true):
+			AddAboutScreenText("''SavantSavior.itch.io''", 1.0)
 
 	AddAboutScreenText("Original Concept By:", 0.0)
 	AddAboutScreenText("JeZxLee", 1.0)
@@ -571,18 +578,23 @@ func LoadAboutScreenTexts():
 	AddAboutScreenText("Made With 100% FREE:", 0.0)
 	AddAboutScreenText("''Godot Game Engine''", 1.0)
 	AddAboutScreenText(DataCore.GODOT_VERSION, 1.0)
-	AddAboutScreenText("[GodotEngine.org]", 1.0)
+	if (DataCore.SteamVersion == false):  AddAboutScreenText("[GodotEngine.org]", 1.0)
 
-	AddAboutScreenText("Linux Flatpak Created & Submitted To Flathub By:", 0.0)
-	AddAboutScreenText("''junaid_develops''", 1.0)
-	AddAboutScreenText("[For Hire Pro On: Fiverr.com]", 1.0)
+	if (DataCore.SteamVersion == false):
+		AddAboutScreenText("Linux Flatpak Created & Submitted To Flathub By:", 0.0)
+		AddAboutScreenText("''junaid_develops''", 1.0)
+	else:
+		AddAboutScreenText("Windows/macOS/Linux Builds Submitted To Steam By:", 0.0)
+		AddAboutScreenText("''junaid_develops''", 1.0)
+
+	if (DataCore.SteamVersion == false):  AddAboutScreenText("[For Hire Pro On: Fiverr.com]", 1.0)
 
 	AddAboutScreenText("''Godot Game Engine'' Recommended By:", 0.0)
 	AddAboutScreenText("''Yuri S.''", 1.0)
 
 	AddAboutScreenText("Game Built On:", 0.0)
 	AddAboutScreenText("Genuine ''CachyOS KDE Plasma x86_64'' Linux OS", 1.0)
-	AddAboutScreenText("[CachyOS.org]", 1.0)
+	if (DataCore.SteamVersion == false):  AddAboutScreenText("[CachyOS.org]", 1.0)
 	AddAboutScreenText("Real Programmers Use Linux!", 1.0)
 
 	AddAboutScreenText("Project Produced By:", 0.0)
@@ -617,7 +629,8 @@ func LoadAboutScreenTexts():
 	AddAboutScreenText("JeZxLee", 1.0)
 
 	AddAboutScreenText("Support Game Programmers:", 0.0)
-	AddAboutScreenText("''junaid_develops'' - Fiverr.com", 1.0)
+	if (DataCore.SteamVersion == false):  AddAboutScreenText("''junaid_develops'' - Fiverr.com", 1.0)
+	else:  AddAboutScreenText("''junaid_develops''", 1.0)
 	AddAboutScreenText("''flairetic''", 1.0)
 	AddAboutScreenText("''EvanR''", 1.0)
 	AddAboutScreenText("''Daotheman''", 1.0)
@@ -629,8 +642,10 @@ func LoadAboutScreenTexts():
 
 	AddAboutScreenText("Story Comic Book Illustrator:", 0.0)
 	AddAboutScreenText("''Studiorudi''", 1.0)
-	AddAboutScreenText("For Hire Professional Graphic Artist On:", 1.0)
-	AddAboutScreenText("[Fiverr.com]", 1.0)
+
+	if (DataCore.SteamVersion == false):
+		AddAboutScreenText("For Hire Professional Graphic Artist On:", 1.0)
+		AddAboutScreenText("[Fiverr.com]", 1.0)
 
 	AddAboutScreenText("Lead Graphic Artist:", 0.0)
 	AddAboutScreenText("JeZxLee", 1.0)
@@ -640,7 +655,7 @@ func LoadAboutScreenTexts():
 
 	AddAboutScreenText("Music Soundtrack By:", 0.0)
 	AddAboutScreenText("Jamendo", 1.0)
-	AddAboutScreenText("[Jamendo.com]", 1.0)
+	if (DataCore.SteamVersion == false):  AddAboutScreenText("[Jamendo.com]", 1.0)
 
 	AddAboutScreenText("BGM: Title", 0.0)
 	AddAboutScreenText("''Awakening''", 1.0)
@@ -685,22 +700,22 @@ func LoadAboutScreenTexts():
 	AddAboutScreenText("JeZxLee", 1.0)
 
 	AddAboutScreenText("PNG Graphics Edited In:", 0.0)
-	AddAboutScreenText("Genuine ''PixelNEO'' For Windows", 1.0)
-	AddAboutScreenText("[https://VisualNEO.com/product/pixelneo]", 1.0)
+	AddAboutScreenText("Genuine ''PixelNEO'' For Windows Under WINE", 1.0)
+	if (DataCore.SteamVersion == false):  AddAboutScreenText("[https://VisualNEO.com/product/pixelneo]", 1.0)
 	AddAboutScreenText("- Free Linux Alternative: ''Krita'' -", 1.0)
 
 	AddAboutScreenText("PNG Graphics Optimized Using:", 0.0)
 	AddAboutScreenText("''TinyPNG''", 1.0)
-	AddAboutScreenText("[TinyPNG.com]", 1.0)
+	if (DataCore.SteamVersion == false):  AddAboutScreenText("[TinyPNG.com]", 1.0)
 
 	AddAboutScreenText("OGG Audio Edited In:", 0.0)
-	AddAboutScreenText("Genuine ''GoldWave'' For Windows", 1.0)
-	AddAboutScreenText("[GoldWave.com]", 1.0)
+	AddAboutScreenText("Genuine ''GoldWave'' For Windows Under WINE", 1.0)
+	if (DataCore.SteamVersion == false):  AddAboutScreenText("[GoldWave.com]", 1.0)
 	AddAboutScreenText("- Free Linux Alternative: ''Audacity'' -", 1.0)
 
 	AddAboutScreenText("''LettersFall 110%™'' Logo Created In:", 0.0)
 	AddAboutScreenText("Genuine Inkscape on Linux", 1.0)
-	AddAboutScreenText("[Inkscape.org]", 1.0)
+	if (DataCore.SteamVersion == false):  AddAboutScreenText("[Inkscape.org]", 1.0)
 
 	AddAboutScreenText("Game Created On A:", 0.0)
 	AddAboutScreenText("Hyper-Custom ''JeZxLee'' Pro-Built Desktop", 1.0)
@@ -797,10 +812,13 @@ func LoadAboutScreenTexts():
 	AddAboutScreenText(" ", 1.0)
 	AddAboutScreenText("''You!''", 1.0)
 
-	if (LogicCore.HideCopyright == false):
-		AddAboutScreenText("A 110% By ''TeamJeZxLee.itch.io'' !", 0.0)
-	elif (LogicCore.HideCopyright == true):
-		AddAboutScreenText("A 110% By ''SavantSavior.itch.io'' !", 0.0)
+	if (DataCore.SteamVersion == true):  
+		AddAboutScreenText("Published By: ''Team Techno Force'' !", 0.0)
+	else:
+		if (LogicCore.HideCopyright == false):
+			AddAboutScreenText("A 110% By ''TeamJeZxLee.itch.io'' !", 0.0)
+		elif (LogicCore.HideCopyright == true):
+			AddAboutScreenText("A 110% By ''SavantSavior.itch.io'' !", 0.0)
 
 	AddAboutScreenText(" ", 1.0)
 

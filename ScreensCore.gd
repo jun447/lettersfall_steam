@@ -149,7 +149,10 @@ func _ready():
 	ScreenFadeStatus = FadingFromBlack
 	ScreenFadeTransparency = 1.0
 
-	ScreenToDisplay = MITScreen
+	if (DataCore.SteamVersion == false):
+		ScreenToDisplay = MITScreen
+	else:
+		ScreenToDisplay = GodotScreen
 
 	ScreenDisplayTimer = -1
 
@@ -298,7 +301,11 @@ func DisplayMITScreen():
 func DisplayGodotScreen():
 	if ScreenFadeStatus == FadingFromBlack && ScreenFadeTransparency == 1.0:
 		RenderingServer.set_default_clear_color(Color(0.0, 0.0, 0.0, 1.0))
-		VisualsCore.DrawSprite(5, VisualsCore.ScreenWidth/2.0, VisualsCore.ScreenHeight/2.0, 1, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0)
+		
+		if (DataCore.SteamVersion == true):
+			VisualsCore.DrawSprite(5, VisualsCore.ScreenWidth/2.0, VisualsCore.ScreenHeight/2.0, 1, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0)
+		else:
+			VisualsCore.DrawSprite(6, VisualsCore.ScreenWidth/2.0, VisualsCore.ScreenHeight/2.0, 1, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0)
 
 		VisualsCore.DrawText(VisualsCore.TextCurrentIndex, DataCore.GODOT_VERSION, 445+10, 185+20+15-5-14, 3, 0, 1, 35, 1.0, 1.0, 0, 0.7, 0.7, 0.7, 1.0, 0.9, 0.9, 0.9)
 
@@ -376,7 +383,9 @@ func DisplayTitleScreen():
 		InterfaceCore.CreateButton (4, (VisualsCore.ScreenWidth/2.0), (buttonY))
 		buttonY+=buttonOffsetY
 
-		if (LogicCore.HideCopyright == false):
+		if (DataCore.SteamVersion == true):
+			VisualsCore.DrawText(VisualsCore.TextCurrentIndex, "Published By: ''Team Techno Force''", 0, 640-19-4-15+10-2, 3, 1, 0, 35, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0)
+		elif (LogicCore.HideCopyright == false):
 			VisualsCore.DrawText(VisualsCore.TextCurrentIndex, "TeamJeZxLee.itch.io", 0, 640-19-4-15+10, 3, 1, 1, 35, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0)
 		elif (LogicCore.HideCopyright == true):
 			VisualsCore.DrawText(VisualsCore.TextCurrentIndex, "SavantSavior.itch.io", 0, 640-19-4-15+10, 3, 1, 1, 35, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0)
@@ -388,7 +397,7 @@ func DisplayTitleScreen():
 		LogicCore.GameWon = false
 
 		if (LogicCore.SecretCodeCombined == 5432 or LogicCore.SecretCodeCombined == 5431):
-			InterfaceCore.CreateIcon( 190, 40, (110), " " )
+			InterfaceCore.CreateIcon( 190, 40, (100), " " )
 
 	if InterfaceCore.ThisIconWasPressed(0, -1) == true:
 		if (AudioCore.MusicVolume == 0.0):
@@ -406,7 +415,7 @@ func DisplayTitleScreen():
 			InterfaceCore.Icons.IconSprite[0]  = 111
 			RenderingServer.canvas_item_set_z_index(VisualsCore.Sprites.ci_rid[111], 4)
 		else:
-			TitleScreenOldMusicVol =AudioCore.MusicVolume
+			TitleScreenOldMusicVol = AudioCore.MusicVolume
 			AudioCore.MusicVolume = 0.0
 
 			TitleScreenOldEffectsVol = AudioCore.EffectsVolume
@@ -418,7 +427,7 @@ func DisplayTitleScreen():
 
 		AudioCore.SetMusicAndEffectsVolume(AudioCore.MusicVolume, AudioCore.EffectsVolume)
 		DataCore.SaveOptionsAndHighScores()
-	elif InterfaceCore.ThisIconWasPressed(1, -1) == true:
+	if InterfaceCore.ThisIconWasPressed(1, -1) == true:
 		DataCore.SaveOptionsAndHighScores()
 		if OperatingSys == OSDesktop || OperatingSys == OSAndroid:
 			get_tree().quit()
@@ -1090,17 +1099,11 @@ func DisplayHowToPlayScreen():
 		VisualsCore.DrawText(VisualsCore.TextCurrentIndex, "Pieces will fall from the top of the playfield.", 0, 35+30-10, 3, 1, 0, 42, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0)
 		VisualsCore.DrawText(VisualsCore.TextCurrentIndex, "Select pieces that have fell and form valid:", 0, 35+30+40-10, 3, 1, 0, 42, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0)
 
-		RenderingServer.canvas_item_set_modulate(VisualsCore.Sprites.ci_rid[20000+22000], Color(1.0, 1.0, 1.0, 1.0))
-		RenderingServer.canvas_item_set_modulate(VisualsCore.Sprites.ci_rid[20000+14000], Color(1.0, 1.0, 1.0, 1.0))
-		RenderingServer.canvas_item_set_modulate(VisualsCore.Sprites.ci_rid[20000+17000], Color(1.0, 1.0, 1.0, 1.0))
-		RenderingServer.canvas_item_set_modulate(VisualsCore.Sprites.ci_rid[20000+3000], Color(1.0, 1.0, 1.0, 1.0))
-		RenderingServer.canvas_item_set_modulate(VisualsCore.Sprites.ci_rid[20000+18000], Color(1.0, 1.0, 1.0, 1.0))
-
-		VisualsCore.DrawSprite(20000+22000, VisualsCore.ScreenWidth/2.0 - 100, 173, 1, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0)
-		VisualsCore.DrawSprite(20000+14000, VisualsCore.ScreenWidth/2.0 - 50, 173, 1, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0)
-		VisualsCore.DrawSprite(20000+17000, VisualsCore.ScreenWidth/2.0 , 173, 1.0, 1, 1.0, 0, 1.0, 1.0, 1.0, 1.0)
-		VisualsCore.DrawSprite(20000+3000, VisualsCore.ScreenWidth/2.0 + 50, 173, 1, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0)
-		VisualsCore.DrawSprite(20000+18000, VisualsCore.ScreenWidth/2.0 + 100, 173, 1, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0)
+		VisualsCore.DrawSprite(20000+22000, VisualsCore.ScreenWidth/2.0 - 100, 173, 5, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0)
+		VisualsCore.DrawSprite(20000+14000, VisualsCore.ScreenWidth/2.0 - 50, 173, 5, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0)
+		VisualsCore.DrawSprite(20000+17000, VisualsCore.ScreenWidth/2.0 , 173, 5, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0)
+		VisualsCore.DrawSprite(20000+3000, VisualsCore.ScreenWidth/2.0 + 50, 173, 5, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0)
+		VisualsCore.DrawSprite(20000+18000, VisualsCore.ScreenWidth/2.0 + 100, 173, 5, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0)
 
 		VisualsCore.DrawText(VisualsCore.TextCurrentIndex, "Valid words will be removed from the playfield.", 0, 35+30+40+40+70, 3, 1, 0, 42, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0)
 		VisualsCore.DrawText(VisualsCore.TextCurrentIndex, "As you form words, new pieces will fall from top.", 0, 35+30+40+40+70+40, 3, 1, 0, 42, 1.0, 1.0, 0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 0.0)
