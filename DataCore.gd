@@ -18,6 +18,10 @@
 # "DataCore.gd"
 extends Node2D
 
+var SteamVersion = true
+var NumberOfRuns = 0
+
+
 var HighScoreName = []
 var HighScoreLevel = []
 var HighScoreScore = []
@@ -25,7 +29,7 @@ var HighScoreScore = []
 var PlayerWithHighestScore
 var NewHighScoreRank
 
-const FILE_NAME = "user://LettersFall-1_1_1-cbr.json"
+const FILE_NAME = "user://LettersFall-1_1_1-Steam-aaj.json"
 var godot_Temp_Version = Engine.get_version_info()
 var GODOT_VERSION = godot_Temp_Version.string
 
@@ -54,14 +58,16 @@ func CheckForNewHighScore():
 func ClearHighScores():
 	for mode in range(0, 9):
 		HighScoreName[mode][0] = "JeZxLee"
-		HighScoreName[mode][1] = "junaid_develops - Fiverr.com"
+		if (SteamVersion == false):  HighScoreName[mode][1] = "junaid_develops - Fiverr.com"
+		else:  HighScoreName[mode][1] = "junaid_develops"
 		HighScoreName[mode][2] = "flairetic"
 		HighScoreName[mode][3] = "EvanR"
 		HighScoreName[mode][4] = "Daotheman"
 		HighScoreName[mode][5] = "theweirdn8"
 		HighScoreName[mode][6] = "mattmatteh"
 		HighScoreName[mode][7] = "Godot Engine "+GODOT_VERSION+"+"
-		HighScoreName[mode][8] = "FlatHub.org"
+		if (SteamVersion == false):  HighScoreName[mode][8] = "FlatHub.org"
+		else:  HighScoreName[mode][8] = "Valve's Steam Client"
 		HighScoreName[mode][9] = "You!"
 
 		HighScoreLevel[mode][0] = 10
@@ -117,6 +123,9 @@ func LoadOptionsAndHighScores():
 
 	LogicCore.SecretCodeCombined = (LogicCore.SecretCode[0]*1000)+(LogicCore.SecretCode[1]*100)+(LogicCore.SecretCode[2]*10)+(LogicCore.SecretCode[3]*1)
 
+	NumberOfRuns = config.get_value("Options", "NumberOfRuns")
+	NumberOfRuns+=1
+
 	pass
 
 #----------------------------------------------------------------------------------------
@@ -142,6 +151,8 @@ func SaveOptionsAndHighScores():
 	config.set_value("Options", "JoyButtonTwoMapped", InputCore.JoyButtonTwoMapped)
 
 	config.set_value("Options", "UndoAction", LogicCore.UndoAction)
+
+	config.set_value("Options", "NumberOfRuns", NumberOfRuns)
 
 	config.save(FILE_NAME)
 
