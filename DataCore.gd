@@ -124,7 +124,7 @@ func LoadOptionsAndHighScores():
 	LogicCore.SecretCodeCombined = (LogicCore.SecretCode[0]*1000)+(LogicCore.SecretCode[1]*100)+(LogicCore.SecretCode[2]*10)+(LogicCore.SecretCode[3]*1)
 
 	NumberOfRuns = config.get_value("Options", "NumberOfRuns")
-	NumberOfRuns+=1
+	if (NumberOfRuns < 26):  NumberOfRuns+=1
 
 	pass
 
